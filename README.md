@@ -19,10 +19,41 @@ This folder contains a complete single-script solution for a self-pruning neural
 Use at least three lambda values, for example:
 
 ```bash
-/Users/admin17/self-pruning-network/.venv/bin/python self_pruning_case_study.py \
+python self_pruning_case_study.py \
   --epochs 1 \
   --lambdas 1e-6,1e-5,1e-4 \
   --output-dir ./artifacts
+```
+
+## Deploy with Docker
+
+Build image:
+
+```bash
+docker build -t self-pruning-network .
+```
+
+Run container (saves outputs to local `./artifacts`):
+
+```bash
+mkdir -p artifacts
+docker run --rm \
+  -v "$(pwd)/artifacts:/app/artifacts" \
+  self-pruning-network
+```
+
+Optional custom run:
+
+```bash
+docker run --rm \
+  -v "$(pwd)/artifacts:/app/artifacts" \
+  -v "$(pwd)/data:/app/data" \
+  self-pruning-network \
+  python self_pruning_case_study.py \
+  --data-root /app/data \
+  --output-dir /app/artifacts \
+  --epochs 3 \
+  --lambdas 1e-6,1e-5,1e-4
 ```
 
 ## Notes
